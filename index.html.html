@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kaviya Varsini | Java Full-Stack Developer Portfolio</title>
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        ivory: '#FAF9F6',
+                        midnight: {
+                            950: '#0B1120',
+                            900: '#0F172A',
+                            800: '#1E293B',
+                            700: '#334155',
+                        },
+                        brand: {
+                            indigo: '#312E81',
+                            deep: '#1E1B4B',
+                            violet: '#6366F1',
+                            teal: '#0D9488',
+                            coral: '#F97316',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Clean Print Styles for ATS Resume Modal */
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            #resume-printable-area, #resume-printable-area * {
+                visibility: visible;
+            }
+            #resume-printable-area {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                background: #FFFFFF !important;
+                color: #0F172A !important;
+                padding: 0 !important;
+                box-shadow: none !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="bg-ivory text-slate-800 dark:bg-midnight-900 dark:text-slate-100 antialiased selection:bg-indigo-600 selection:text-white transition-colors duration-200">
+
+    <!-- 1. Clean Top Navbar -->
+    <header class="sticky top-0 z-40 w-full backdrop-blur-md bg-ivory/90 dark:bg-midnight-900/90 border-b border-indigo-100 dark:border-slate-800 transition-colors">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Vibrant Brand Logo -->
+                <a href="#top" class="flex items-center gap-2.5 group">
+                    <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 via-violet-600 to-teal-500 text-white flex items-center justify-center font-mono font-bold text-sm shadow-sm group-hover:scale-105 transition-transform">
+                        KV
+                    </div>
+                    <span class="font-extrabold text-lg tracking-tight text-indigo-950 dark:text-white">
+                        Kaviya<span class="text-teal-600 dark:text-teal-400">Varsini</span>
+                    </span>
+                </a>
+
+                <!-- 4 Simple Navigation Links -->
+                <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-600 dark:text-slate-300">
+                    <a href="#projects" class="hover:text-indigo-600 dark:hover:text-teal-400 transition-colors">Projects</a>
+                    <a href="#skills" class="hover:text-indigo-600 dark:hover:text-teal-400 transition-colors">Skills</a>
+                    <a href="#experience" class="hover:text-indigo-600 dark:hover:text-teal-400 transition-colors">Experience</a>
+                    <a href="#contact" class="hover:text-indigo-600 dark:hover:text-teal-400 transition-colors">Contact</a>
+                </nav>
+
+                <!-- Action Controls -->
+                <div class="flex items-center gap-2.5">
+                    <button id="nav-resume-btn" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold bg-indigo-950 dark:bg-indigo-600 hover:bg-indigo-800 dark:hover:bg-indigo-500 text-white shadow-sm transition-colors">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                        <span>Resume</span>
+                    </button>
+
+                    <!-- Theme Switcher -->
+                    <button id="theme-toggle" aria-label="Toggle Light or Dark Mode" class="p-2.5 rounded-xl text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-teal-400 bg-white dark:bg-midnight-800 border border-indigo-100 dark:border-slate-700 transition-colors">
+                        <svg id="theme-icon-sun" class="hidden w-4 h-4 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                        </svg>
+                        <svg id="theme-icon-moon" class="w-4 h-4 text-indigo-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
+                        </svg>
+                    </button>
+
+                    <!-- Mobile Menu Toggle -->
+                    <button id="mobile-menu-btn" aria-label="Toggle Menu" class="md:hidden p-2.5 rounded-xl text-slate-700 dark:text-slate-200 bg-white dark:bg-midnight-800 border border-indigo-100 dark:border-slate-700">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden border-t border-indigo-100 dark:border-slate-800 bg-white dark:bg-midnight-900 px-4 py-3 space-y-1">
+            <a href="#projects" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-indigo-50 dark:hover:bg-midnight-800">Projects</a>
+            <a href="#skills" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-indigo-50 dark:hover:bg-midnight-800">Skills</a>
+            <a href="#experience" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-indigo-50 dark:hover:bg-midnight-800">Experience</a>
+            <a href="#contact" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-indigo-50 dark:hover:bg-midnight-800">Contact</a>
+        </div>
+    </header>
+
+    <main id="top">
+        <!-- 2. Simple, Inviting Hero Section -->
+        <section class="relative overflow-hidden pt-12 pb-16 sm:pt-20 sm:pb-24">
+            <!-- Soft Creative Ambient Glow -->
+            <div aria-hidden="true" class="pointer-events-none absolute -top-24 right-0 w-96 h-96 rounded-full bg-gradient-to-tr from-indigo-200/40 via-teal-200/30 to-orange-200/30 dark:from-indigo-600/15 dark:via-teal-500/10 dark:to-orange-500/10 blur-3xl"></div>
+
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                    <!-- Left Column: Friendly Pitch & 2 Clear CTAs -->
+                    <div class="lg:col-span-7 space-y-6">
+                        <!-- Friendly Availability Badge -->
+                        <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-teal-50 dark:bg-teal-950/60 border border-teal-200 dark:border-teal-800">
+                            <span class="relative flex h-2.5 w-2.5">
+                                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-teal-500 opacity-75"></span>
+                                <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-teal-600 dark:bg-teal-400"></span>
+                            </span>
+                            <span class="text-xs font-semibold text-teal-800 dark:text-teal-300">
+                                Open to Full-Stack Developer Roles • Immediate Joiner
+                            </span>
+                        </div>
+
+                        <!-- Bold Headline -->
+                        <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-indigo-950 dark:text-white leading-[1.15]">
+                            Hi, I'm Kaviya Varsini —
+                            <span class="block bg-gradient-to-r from-indigo-600 via-violet-600 to-teal-600 dark:from-indigo-400 dark:via-violet-400 dark:to-teal-400 bg-clip-text text-transparent mt-1">
+                                Java Full-Stack Developer
+                            </span>
+                        </h1>
+
+                        <!-- Concise 2-Sentence Fresher Summary -->
+                        <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-xl">
+                            I build responsive, end-to-end web applications using <strong class="font-semibold text-indigo-950 dark:text-white">React, Spring Boot, and MySQL</strong>. As a fresher with hands-on full-stack internship experience and Google AI certifications, I love turning clean code into practical products.
+                        </p>
+
+                        <!-- 2 Clear Buttons -->
+                        <div class="flex flex-wrap items-center gap-3.5 pt-1">
+                            <a href="#projects" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 text-white font-semibold text-sm shadow-md shadow-indigo-500/20 transition-all">
+                                <span>View Projects</span>
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                            </a>
+
+                            <button id="open-resume-btn" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-white dark:bg-midnight-800 hover:bg-orange-50 dark:hover:bg-slate-700 text-indigo-950 dark:text-white font-semibold text-sm border border-indigo-200 dark:border-slate-700 shadow-sm transition-colors">
+                                <svg class="w-4 h-4 text-orange-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                                <span>View Resume</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Clean Colorful Glassmorphism Developer Profile Card -->
+                    <div class="lg:col-span-5">
+                        <div class="relative rounded-3xl bg-white/85 dark:bg-midnight-800/85 backdrop-blur-md border border-indigo-100 dark:border-slate-700 p-6 sm:p-7 shadow-xl shadow-indigo-950/5">
+                            <!-- Top Colorful Accent Bar -->
+                            <div class="h-1.5 w-20 rounded-full bg-gradient-to-r from-indigo-600 via-teal-500 to-orange-500 mb-5"></div>
+
+                            <div class="flex items-center gap-4 mb-5">
+                                <!-- Geometric Avatar Badge -->
+                                <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-indigo-600 via-violet-600 to-orange-500 p-0.5 shrink-0">
+                                    <div class="w-full h-full rounded-[14px] bg-white dark:bg-midnight-900 flex items-center justify-center font-mono font-extrabold text-xl text-indigo-950 dark:text-white">
+                                        K.
+                                    </div>
+                                </div>
+                                <div>
+                                    <h2 class="font-bold text-lg text-indigo-950 dark:text-white">Kaviya Varsini</h2>
+                                    <p class="text-xs font-medium text-teal-700 dark:text-teal-400">Fresher Software Engineer • 2026</p>
+                                </div>
+                            </div>
+
+                            <!-- Clean Highlight Pills -->
+                            <div class="space-y-2.5 text-xs">
+                                <div class="flex items-center justify-between p-3 rounded-xl bg-indigo-50/70 dark:bg-midnight-900/70">
+                                    <span class="text-slate-600 dark:text-slate-400">Core Stack</span>
+                                    <span class="font-mono font-semibold text-indigo-900 dark:text-indigo-300">React • Spring Boot • MySQL</span>
+                                </div>
+                                <div class="flex items-center justify-between p-3 rounded-xl bg-teal-50/70 dark:bg-midnight-900/70">
+                                    <span class="text-slate-600 dark:text-slate-400">Internship</span>
+                                    <span class="font-semibold text-teal-900 dark:text-teal-300">Anjana Infotech (Full-Stack)</span>
+                                </div>
+                                <div class="flex items-center justify-between p-3 rounded-xl bg-orange-50/70 dark:bg-midnight-900/70">
+                                    <span class="text-slate-600 dark:text-slate-400">AI Certified</span>
+                                    <span class="font-semibold text-orange-900 dark:text-orange-300">Google AI Essentials &amp; RAG</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Featured Projects (First after Hero for immediate proof of work) -->
+        <section id="projects" class="py-16 sm:py-20 bg-white/70 dark:bg-midnight-950/50 border-y border-indigo-100/80 dark:border-slate-800">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="mb-10">
+                    <span class="inline-block font-mono text-xs font-semibold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 mb-1">
+                        Proof of Work
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-indigo-950 dark:text-white">
+                        Featured Projects
+                    </h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- Project 1: Smart College Event Platform -->
+                    <article class="flex flex-col justify-between rounded-2xl bg-white dark:bg-midnight-800 border border-indigo-100 dark:border-slate-700 hover:border-indigo-400 dark:hover:border-indigo-500 shadow-sm hover:shadow-md transition-all p-6">
+                        <div class="space-y-4">
+                            <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 border border-indigo-200/70 dark:border-indigo-800">
+                                Full-Stack + GenAI
+                            </span>
+
+                            <h3 class="text-lg font-bold text-indigo-950 dark:text-white leading-snug">
+                                Smart College Event Platform
+                            </h3>
+
+                            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                                Role-based event portal with online fee payments, QR attendance check-in, automated email certificates, and a RAG FAQ chatbot.
+                            </p>
+                        </div>
+
+                        <div class="pt-6 space-y-4">
+                            <div class="flex flex-wrap gap-1.5">
+                                <span class="px-2.5 py-1 rounded-lg font-mono text-[11px] font-medium bg-slate-100 dark:bg-midnight-900 text-slate-700 dark:text-slate-300">React</span>
+                                <span class="px-2.5 py-1 rounded-lg font-mono text-[11px] font-medium bg-slate-100 dark:bg-midnight-900 text-slate-700 dark:text-slate-300">Spring Boot</span>
+                                <span class="px-2.5 py-1 rounded-lg font-mono text-[11px] font-medium bg-slate-100 dark:bg-midnight-900 text-slate-700 dark:text-slate-300">MySQL</span>
+                                <span class="px-2.5 py-1 rounded-lg font-mono text-[11px] font-medium bg-slate-100 dark:bg-midnight-900 text-slate-700 dark:text-slate-300">google-api</span>
+                            </div>
+
+                            <button onclick="openProjectModal(0)" class="w-full py-2.5 px-4 rounded-xl bg-indigo-50 dark:bg-indigo-950/80 hover:bg-indigo-600 dark:hover:bg-indigo-600 text-indigo-700 dark:text-indigo-300 hover:text-white dark:hover:text-white font-semibold text-xs transition-colors">
+                                View Details &rarr;
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- Project 2: Pickart E-Commerce -->
+                    <article class="flex flex-col justify-between rounded-2xl bg-white dark:bg-midnight-800 border border-indigo-100 dark:border-slate-700 hover:border-teal-400 dark:hover:border-teal-500 shadow-sm hover:shadow-md transition-all p-6">
+                        <div class="space-y-4">
+                            <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-teal-50 dark:bg-teal-950 text-teal-700 dark:text-teal-300 border border-teal-200/70 dark:border-teal-800">
+                                E-Commerce Web App
+                            </span>
+
+                            <h3 class="text-lg font-bold text-indigo-950 dark:text-white leading-snug">
+                                Pickart E-Commerce
+                            </h3>
+
+                            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                                Responsive online storefront with category filtering, real-time shopping cart state, checkout workflow, and RESTful inventory APIs.
+                            </p>
+                        </div>
+
+                        <div class="pt-6 space-y-4">
+                            <div class="flex flex-wrap gap-1.5">
+                                <span class="px-2.5 py-1 rounded-lg font-mono text-[11px] font-medium bg-slate-100 dark:bg-midnight-900 text-slate-700 dark:text-slate-300">React</span>
+                                <span class="px-2.5 py-1 rounded-lg font-mono text-[11px] font-medium bg-slate-100 dark:bg-midnight-900 text-slate-700 dark:text-slate-300">Spring Boot</span>
+                                <span class="px-2.5 py-1 rounded-lg font-mono text-[11px] font-medium bg-slate-100 dark:bg-midnight-900 text-slate-700 dark:text-slate-300">MySQL</span>
+                                <span class="px-2.5 py-1 rounded-lg font-mono text-[11px] font-medium bg-slate-100 dark:bg-midnight-900 text-slate-700 dark:text-slate-300">REST API</span>
+                            </div>
+
+                            <button onclick="openProjectModal(1)" class="w-full py-2.5 px-4 rounded-xl bg-teal-50 dark:bg-teal-950/80 hover:bg-teal-600 dark:hover:bg-teal-600 text-teal-700 dark:text-teal-300 hover:text-white dark:hover:text-white font-semibold text-xs transition-colors">
+                                View Details &rarr;
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- Project 3: AR Basketball Game -->
+                   
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Skills (Clean 4-Group Card Grid with Color-Coded Badges) -->
+        <section id="skills" class="py-16 sm:py-20">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="mb-10">
+                    <span class="inline-block font-mono text-xs font-semibold uppercase tracking-wider text-teal-600 dark:text-teal-400 mb-1">
+                        Tech Stack
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-indigo-950 dark:text-white">
+                        Technical Skills
+                    </h2>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <!-- Frontend -->
+                    <div class="p-6 rounded-2xl bg-white dark:bg-midnight-800 border border-indigo-100 dark:border-slate-700 shadow-sm">
+                        <div class="flex items-center gap-3 mb-4">
+                            <span class="w-3 h-3 rounded-full bg-indigo-500"></span>
+                            <h3 class="font-bold text-base text-indigo-950 dark:text-white">Frontend</h3>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-indigo-50 dark:bg-indigo-950/80 text-indigo-700 dark:text-indigo-300">React</span>
+                            <span class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-indigo-50 dark:bg-indigo-950/80 text-indigo-700 dark:text-indigo-300">JavaScript (ES6+)</span>
+                            <span class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-indigo-50 dark:bg-indigo-950/80 text-indigo-700 dark:text-indigo-300">HTML5</span>
+                            <span class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-indigo-50 dark:bg-indigo-950/80 text-indigo-700 dark:text-indigo-300">CSS3</span>
+                            <span class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-indigo-50 dark:bg-indigo-950/80 text-indigo-700 dark:text-indigo-300">Responsive Design</span>
+                        </div>
+                    </div>
+
+                    <!-- Backend -->
+                    <div class="p-6 rounded-2xl bg-white dark:bg-midnight-800 border border-indigo-100 dark:border-slate-700 shadow-sm">
+                        <div class="flex items-center gap-3 mb-4">
+                            <span class="w-3 h-3 rounded-full bg-teal-500"></span>
+                            <h3 class="font-bold text-base text-indigo-950 dark:text-white">Backend</h3>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-teal-50 dark:bg-teal-950/80 text-teal-700 dark:text-teal-300">Java</span>
+                            <span class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-teal-50 dark:bg-teal-950/80 text-teal-700 dark:text-teal-300">Spring Boot</span>
+                            <span class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-teal-50 dark:bg-teal-950/80 text-teal-700 dark:text-teal-300">REST APIs</span>
+                            
+                            <span class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-teal-50 dark:bg-teal-950/80 text-teal-700 dark:text-teal-300">OOP &amp; DSA</span>
+                        </div>
+                    </div>
+
+                    <!-- Database -->
+                    <div class="p-6 rounded-2xl bg-white dark:bg-midnight-800 border border-indigo-100 dark:border-slate-700 shadow-sm">
+                        <div class="flex items-center gap-3 mb-4">
+                            <span class="w-3 h-3 rounded-full bg-violet-500"></span>
+                            <h3 class="font-bold text-base text-indigo-950 dark:text-white">Database</h3>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-violet-50 dark:bg-violet-950/80 text-violet-700 dark:text-violet-300">MySQL</span>
+                        
+                            <span class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-violet-50 dark:bg-violet-950/80 text-violet-700 dark:text-violet-300">Relational Schema Design</span>
+                            <span class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-violet-50 dark:bg-violet-950/80 text-violet-700 dark:text-violet-300">SQL Queries</span>
+                        </div>
+                    </div>
+
+                    <!-- Tools & AI -->
+                    <div class="p-6 rounded-2xl bg-white dark:bg-midnight-800 border border-indigo-100 dark:border-slate-700 shadow-sm">
+                        <div class="flex items-center gap-3 mb-4">
+                            <span class="w-3 h-3 rounded-full bg-orange-500"></span>
+                            <h3 class="font-bold text-base text-indigo-950 dark:text-white">Tools &amp; AI</h3>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-orange-50 dark:bg-orange-950/80 text-orange-700 dark:text-orange-300">Git &amp; GitHub</span>
+                            <span class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-orange-50 dark:bg-orange-950/80 text-orange-700 dark:text-orange-300">VS Code</span>
+            
+                            <span class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-orange-50 dark:bg-orange-950/80 text-orange-700 dark:text-orange-300">Google Api / RAG</span>
+                            
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Experience & Certifications (Side-by-Side Simple Cards) -->
+        <section id="experience" class="py-16 sm:py-20 bg-white/70 dark:bg-midnight-950/50 border-y border-indigo-100/80 dark:border-slate-800">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="mb-10">
+                    <span class="inline-block font-mono text-xs font-semibold uppercase tracking-wider text-orange-600 dark:text-orange-400 mb-1">
+                        Background
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-indigo-950 dark:text-white">
+                        Experience &amp; Certifications
+                    </h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Left Card: Internship & Campus Leadership -->
+                    <div class="p-6 sm:p-7 rounded-2xl bg-white dark:bg-midnight-800 border border-indigo-100 dark:border-slate-700 shadow-sm space-y-6">
+                        <div class="flex items-center gap-2.5">
+                            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300">
+                                Training &amp; Leadership
+                            </span>
+                        </div>
+
+                        <!-- Internship -->
+                        <div class="space-y-1.5">
+                            <div class="flex items-center justify-between gap-2">
+                                <h3 class="font-bold text-base text-indigo-950 dark:text-white">
+                                    Full Stack Development Intern
+                                </h3>
+                                <span class="font-mono text-xs text-teal-600 dark:text-teal-400 font-semibold">15 Days</span>
+                            </div>
+                            <p class="text-xs font-semibold text-indigo-600 dark:text-indigo-400">Anjana Infotech</p>
+                            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed pt-1">
+                                Built and connected full-stack web modules integrating frontend UI, backend business logic, and database operations.
+                            </p>
+                        </div>
+
+                        <hr class="border-indigo-100 dark:border-slate-700">
+
+                        <!-- Campus Leadership -->
+                        
+                    </div>
+
+                    <!-- Right Card: Certifications -->
+                    <div class="p-6 sm:p-7 rounded-2xl bg-white dark:bg-midnight-800 border border-indigo-100 dark:border-slate-700 shadow-sm space-y-6">
+                        <div class="flex items-center gap-2.5">
+                            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-teal-50 dark:bg-teal-950 text-teal-700 dark:text-teal-300">
+                                Verified Certifications
+                            </span>
+                        </div>
+
+                        <!-- Cert 1 -->
+                        <div class="p-4 rounded-xl bg-ivory dark:bg-midnight-900/70 border border-indigo-100/80 dark:border-slate-700 space-y-1.5">
+                            <div class="flex items-center justify-between">
+                                <h3 class="font-bold text-base text-indigo-950 dark:text-white">Google AI Essentials</h3>
+                                <span class="text-teal-600 dark:text-teal-400 font-bold text-sm">&#10003;</span>
+                            </div>
+                            <p class="text-xs font-medium text-slate-500 dark:text-slate-400">Certificate of Completion</p>
+                            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed pt-1">
+                                Practical generative AI workflows, prompt engineering, and productivity integration in software development.
+                            </p>
+                        </div>
+
+                        <!-- Cert 2 -->
+                        <div class="p-4 rounded-xl bg-ivory dark:bg-midnight-900/70 border border-indigo-100/80 dark:border-slate-700 space-y-1.5">
+                            <div class="flex items-center justify-between">
+                                <h3 class="font-bold text-base text-indigo-950 dark:text-white">Basic AI Fundamental</h3>
+                                <span class="text-teal-600 dark:text-teal-400 font-bold text-sm">&#10003;</span>
+                            </div>
+                            <p class="text-xs font-medium text-slate-500 dark:text-slate-400">Certificate of Completion</p>
+                            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed pt-1">
+                                Foundational artificial intelligence concepts, model behavior, and real-world software use cases.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. Simple Contact & Footer -->
+        <section id="contact" class="py-16 sm:py-20">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="rounded-3xl bg-white dark:bg-midnight-800 border border-indigo-100 dark:border-slate-700 shadow-lg shadow-indigo-950/5 overflow-hidden">
+                    <div class="grid grid-cols-1 lg:grid-cols-12">
+                        <!-- Direct Contact Card -->
+                        <div class="lg:col-span-5 bg-gradient-to-br from-indigo-950 via-indigo-900 to-violet-950 text-white p-8 flex flex-col justify-between">
+                            <div class="space-y-3">
+                                <span class="inline-block font-mono text-xs font-semibold uppercase tracking-wider text-teal-300">
+                                    Get in Touch
+                                </span>
+                                <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
+                                    Let's Connect
+                                </h2>
+                                <p class="text-sm text-indigo-100/90 leading-relaxed">
+                                    Available for full-stack developer roles, internships, and technical interviews. Feel free to copy my email or drop a quick message.
+                                </p>
+                            </div>
+
+                            <div class="space-y-3 mt-8 pt-6 border-t border-indigo-800">
+                                <!-- Clickable Email with One-Click Copy -->
+                                <div class="flex items-center justify-between gap-2 p-3 rounded-xl bg-white/10 border border-white/15">
+                                    <a href="mailto:kaviyafcc07@gmail.com" class="font-mono text-xs text-white hover:underline truncate">
+                                        kaviyafcc07@gmail.com.com
+                                    </a>
+                                    <button id="copy-email-btn" data-email="kaviya.dev@example.com" class="px-3 py-1 rounded-lg bg-teal-500 hover:bg-teal-400 text-indigo-950 font-semibold text-xs transition-colors shrink-0">
+                                        Copy
+                                    </button>
+                                </div>
+
+                                <div class="grid grid-cols-2 gap-2.5">
+                                    <a href="https://github.com/kaviyavarsini" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-1.5 p-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-semibold transition-colors">
+                                        <span>GitHub</span>
+                                        <span>&nearr;</span>
+                                    </a>
+                                    <a href="https://www.linkedin.com/in/p-kaviya-varsini-344497316" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-1.5 p-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-semibold transition-colors">
+                                        <span>LinkedIn</span>
+                                        <span>&nearr;</span>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Lightweight 3-Field Quick Message Form -->
+                        <div class="lg:col-span-7 p-8">
+                            <h3 class="text-xl font-bold text-indigo-950 dark:text-white">Send a Quick Message</h3>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 mb-6">
+                                I respond promptly to recruiter inquiries and interview invites.
+                            </p>
+
+                            <form id="contact-form" class="space-y-4">
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                    <div>
+                                        <label for="sender-name" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Your Name</label>
+                                        <input type="text" id="sender-name" required placeholder="Recruiter / Hiring Manager" class="w-full px-4 py-2.5 rounded-xl bg-ivory dark:bg-midnight-900 border border-indigo-100 dark:border-slate-700 text-sm text-slate-800 dark:text-white focus:outline-none focus:border-indigo-500">
+                                    </div>
+                                    <div>
+                                        <label for="sender-email" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Email Address</label>
+                                        <input type="email" id="sender-email" required placeholder="you@company.com" class="w-full px-4 py-2.5 rounded-xl bg-ivory dark:bg-midnight-900 border border-indigo-100 dark:border-slate-700 text-sm text-slate-800 dark:text-white focus:outline-none focus:border-indigo-500">
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label for="sender-message" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Message</label>
+                                    <textarea id="sender-message" rows="3" required placeholder="Hi Kaviya, we'd love to connect regarding a Java Full-Stack Developer role..." class="w-full px-4 py-2.5 rounded-xl bg-ivory dark:bg-midnight-900 border border-indigo-100 dark:border-slate-700 text-sm text-slate-800 dark:text-white focus:outline-none focus:border-indigo-500 resize-none"></textarea>
+                                </div>
+
+                                <button type="submit" class="px-6 py-3 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 text-white font-semibold text-sm shadow-sm transition-all">
+                                    Send Message
+                                </button>
+                            </form>
+
+                            <div id="form-feedback" class="hidden mt-4 p-3.5 rounded-xl bg-teal-50 dark:bg-teal-950/80 border border-teal-200 dark:border-teal-800 text-xs font-semibold text-teal-800 dark:text-teal-300">
+                                &#10003; Thank you! Your message has been sent to Kaviya Varsini.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Simple Footer -->
+    <footer class="border-t border-indigo-100 dark:border-slate-800 py-8">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500 dark:text-slate-400">
+            <p>&copy; <span id="current-year"></span> <strong class="text-indigo-950 dark:text-white">Kaviya Varsini</strong> • Java Full-Stack Developer</p>
+            <p>Built with React, Spring Boot &amp; MySQL passion</p>
+        </div>
+    </footer>
+
+    <!-- Copy Toast Notification -->
+    <div id="toast-notification" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2 px-4 py-3 rounded-xl bg-indigo-950 text-white text-xs font-semibold shadow-xl border border-indigo-700">
+        <span class="text-teal-400">&#10003;</span>
+        <span id="toast-text">Copied kaviyafcc07@gmail.com</span>
+    </div>
+
+    <!-- Simple Project Details Modal -->
+    <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm">
+        <div class="bg-white dark:bg-midnight-800 border border-indigo-100 dark:border-slate-700 rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl relative max-h-[90vh] overflow-y-auto">
+            <button onclick="closeProjectModal()" aria-label="Close Modal" class="absolute top-5 right-5 p-2 rounded-xl text-slate-500 hover:text-indigo-950 dark:hover:text-white bg-slate-100 dark:bg-midnight-900 transition-colors">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+
+            <span id="modal-category" class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 mb-3"></span>
+            <h3 id="modal-title" class="text-2xl font-extrabold text-indigo-950 dark:text-white"></h3>
+            <p id="modal-description" class="text-sm text-slate-600 dark:text-slate-300 mt-2.5 leading-relaxed"></p>
+
+            <div class="mt-5">
+                <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2.5">
+                    Key Features Built
+                </h4>
+                <ul id="modal-highlights" class="space-y-2 text-sm text-slate-700 dark:text-slate-200"></ul>
+            </div>
+
+            <div class="mt-6 pt-5 border-t border-indigo-100 dark:border-slate-700 flex flex-wrap items-center justify-between gap-3">
+                <div id="modal-tags" class="flex flex-wrap gap-1.5"></div>
+                <button onclick="closeProjectModal()" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition-colors">
+                    Close
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Clean ATS-Friendly Resume Modal -->
+    <div id="resume-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm">
+        <div class="bg-white dark:bg-midnight-800 border border-indigo-100 dark:border-slate-700 rounded-3xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl relative max-h-[90vh] overflow-y-auto">
+            <button id="close-resume-btn" aria-label="Close Resume Modal" class="no-print absolute top-5 right-5 p-2 rounded-xl text-slate-500 hover:text-indigo-950 dark:hover:text-white bg-slate-100 dark:bg-midnight-900 transition-colors">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+
+            <div id="resume-printable-area" class="space-y-5 text-slate-900 dark:text-slate-100">
+                <div class="border-b-2 border-indigo-900 dark:border-indigo-400 pb-4">
+                    <h3 class="text-2xl font-extrabold tracking-tight uppercase">Kaviya</h3>
+                    <p class="font-mono text-xs font-semibold text-indigo-700 dark:text-indigo-300 mt-1">
+                        Java Full-Stack Developer • Immediate Joiner
+                    </p>
+                    <p class="font-mono text-[11px] text-slate-600 dark:text-slate-400 mt-1">
+                        Email: kaviyafcc07@gmail.com | LinkedIn: https://www.linkedin.com/in/p-kaviya-varsini-344497316 | GitHub: https://github.com/kaviyavarsini
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="font-mono text-xs font-bold uppercase tracking-wider text-indigo-950 dark:text-indigo-300 border-b border-slate-200 dark:border-slate-700 pb-1 mb-2">
+                        Summary
+                    </h4>
+                    <p class="text-xs leading-relaxed text-slate-700 dark:text-slate-300">
+                        Entry-level Java Full-Stack Developer skilled in designing and building end-to-end web applications using React, Spring Boot, and MySQL. Experienced in RESTful API development, relational database modeling, role-based workflows, and Google Api / RAG integration.
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="font-mono text-xs font-bold uppercase tracking-wider text-indigo-950 dark:text-indigo-300 border-b border-slate-200 dark:border-slate-700 pb-1 mb-2">
+                        Technical Skills
+                    </h4>
+                    <div class="space-y-1 text-xs text-slate-700 dark:text-slate-300">
+                        <p><strong class="text-slate-950 dark:text-white">Frontend:</strong> React, JavaScript (ES6+), HTML5, CSS3, Responsive Design</p>
+                        <p><strong class="text-slate-950 dark:text-white">Backend:</strong> Java, Spring Boot, REST APIs,  OOP &amp; DSA</p>
+                        <p><strong class="text-slate-950 dark:text-white">Database:</strong> MySQL, Relational Schema Design, SQL Queries</p>
+                        <p><strong class="text-slate-950 dark:text-white">Tools &amp; AI:</strong> Git &amp; GitHub, VS Code, Google Api </p>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="font-mono text-xs font-bold uppercase tracking-wider text-indigo-950 dark:text-indigo-300 border-b border-slate-200 dark:border-slate-700 pb-1 mb-2">
+                        Projects
+                    </h4>
+                    <ul class="space-y-2 text-xs text-slate-700 dark:text-slate-300">
+                        <li>
+                            <strong class="text-slate-950 dark:text-white">Smart College Event Platform (React, Spring Boot, MySQL, google-genai):</strong> Built dual User/Organizer portals with online fee payments, QR attendance check-in, automated email participation certificates, and a RAG FAQ chatbot.
+                        </li>
+                        <li>
+                            <strong class="text-slate-950 dark:text-white">Pickart E-Commerce (React, Spring Boot, MySQL):</strong> Developed category-filtered catalog browsing, real-time shopping cart state, checkout workflow, and RESTful inventory APIs.
+                        </li>
+                        
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-mono text-xs font-bold uppercase tracking-wider text-indigo-950 dark:text-indigo-300 border-b border-slate-200 dark:border-slate-700 pb-1 mb-2">
+                        Experience, Certifications 
+                    </h4>
+                    <ul class="space-y-1.5 text-xs text-slate-700 dark:text-slate-300">
+                        <li><strong class="text-slate-950 dark:text-white">Full Stack Development Intern (15 Days) — Anjana Infotech:</strong> Built full-stack web modules integrating UI, backend logic, and database operations.</li>
+                        <li><strong class="text-slate-950 dark:text-white">Certifications:</strong> Google AI Essentials (Certificate of Completion), Basic AI Fundamental (Certificate of Completion).</li>
+                        
+                    </ul>
+                </div>
+            </div>
+
+            <div class="no-print mt-6 pt-4 border-t border-indigo-100 dark:border-slate-700 flex flex-wrap justify-end gap-3">
+                <button onclick="window.print()" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition-colors">
+                    Print / Save PDF
+                </button>
+                <button id="close-resume-footer-btn" class="px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-midnight-900 text-slate-700 dark:text-slate-200 text-xs font-semibold">
+                    Close
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Interactive Script -->
+    <script>
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+
+        // Light / Dark Mode Switcher
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        const sunIcon = document.getElementById('theme-icon-sun');
+        const moonIcon = document.getElementById('theme-icon-moon');
+        const htmlEl = document.documentElement;
+
+        function syncThemeIcons() {
+            if (htmlEl.classList.contains('dark')) {
+                sunIcon.classList.remove('hidden');
+                moonIcon.classList.add('hidden');
+            } else {
+                sunIcon.classList.add('hidden');
+                moonIcon.classList.remove('hidden');
+            }
+        }
+
+        if (localStorage.getItem('kaviya-theme') === 'dark') {
+            htmlEl.classList.add('dark');
+        }
+        syncThemeIcons();
+
+        themeToggleBtn.addEventListener('click', () => {
+            htmlEl.classList.toggle('dark');
+            localStorage.setItem('kaviya-theme', htmlEl.classList.contains('dark') ? 'dark' : 'light');
+            syncThemeIcons();
+        });
+
+        // Mobile Navigation Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        document.querySelectorAll('.mobile-nav-link').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // One-Click Copy Email
+        const toastEl = document.getElementById('toast-notification');
+        const toastText = document.getElementById('toast-text');
+        let toastTimeout;
+
+        function showToast(msg) {
+            toastText.textContent = msg;
+            toastEl.classList.remove('hidden');
+            toastEl.classList.add('flex');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toastEl.classList.add('hidden');
+                toastEl.classList.remove('flex');
+            }, 3000);
+        }
+
+        document.getElementById('copy-email-btn').addEventListener('click', function () {
+            const email = this.getAttribute('data-email');
+            const tempInput = document.createElement('input');
+            tempInput.value = email;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            showToast(`Copied ${email} to clipboard`);
+        });
+
+        // Simple Project Details Modal Data
+        const projectsData = [
+            {
+                category: "Full-Stack + GenAI",
+                title: "Smart College Event Platform",
+                description: "An end-to-end campus event management web application with separate User and Organizer modules, online fee payments, QR attendance tracking, automated email certificates, and an AI RAG assistant.",
+                highlights: [
+                    "Role-based User and Organizer portals for event creation and registration tracking.",
+                    "Online competition fee payment workflow with instant registration confirmation.",
+                    "QR-code generation and verification for accurate on-site event check-in.",
+                    "Automated participation certificate generation and email delivery.",
+                    "Integrated google-genai RAG chatbot to answer student event FAQs."
+                ],
+                tags: ["React", "Spring Boot", "MySQL", "google-genai"]
+            },
+            {
+                category: "E-Commerce Web App",
+                title: "Pickart E-Commerce",
+                description: "A full-stack e-commerce web application enabling customers to browse products by category, manage a real-time shopping cart, and place tracked orders backed by Spring Boot REST APIs and MySQL.",
+                highlights: [
+                    "Category-filtered product catalog with responsive grid layouts.",
+                    "Interactive shopping cart state management with live subtotal calculation.",
+                    "Complete checkout workflow persisting order history in MySQL.",
+                    "Clean RESTful endpoints for product inventory and order processing."
+                ],
+                tags: ["React", "Spring Boot", "MySQL", "REST API"]
+            },
+            {
+                category: "Mobile AR Game",
+                title: "AR Basketball Game",
+                description: "An Android Augmented Reality basketball game developed in Unity 6 with Vuforia Engine, anchoring a 3D hoop onto physical image targets with responsive touch-swipe shooting physics.",
+                highlights: [
+                    "Real-time planar image-target tracking using Vuforia Engine on Android.",
+                    "C# swipe-to-shoot trajectory physics mapping touch velocity to 3D ball force.",
+                    "Rim and backboard collision detection with live score tracking and trail VFX."
+                ],
+                tags: ["Unity 6", "Vuforia", "C#", "Android"]
+            }
+        ];
+
+        const projectModal = document.getElementById('project-modal');
+        function openProjectModal(index) {
+            const item = projectsData[index];
+            document.getElementById('modal-category').textContent = item.category;
+            document.getElementById('modal-title').textContent = item.title;
+            document.getElementById('modal-description').textContent = item.description;
+
+            document.getElementById('modal-highlights').innerHTML = item.highlights.map(point => `
+                <li class="flex items-start gap-2.5">
+                    <span class="text-teal-600 dark:text-teal-400 font-bold mt-0.5">&#10003;</span>
+                    <span>${point}</span>
+                </li>
+            `).join('');
+
+            document.getElementById('modal-tags').innerHTML = item.tags.map(tag => `
+                <span class="px-2.5 py-1 rounded-lg font-mono text-[11px] font-medium bg-indigo-50 dark:bg-midnight-900 text-indigo-700 dark:text-indigo-300">${tag}</span>
+            `).join('');
+
+            projectModal.classList.remove('hidden');
+            projectModal.classList.add('flex');
+        }
+
+        function closeProjectModal() {
+            projectModal.classList.add('hidden');
+            projectModal.classList.remove('flex');
+        }
+
+        projectModal.addEventListener('click', (e) => {
+            if (e.target === projectModal) closeProjectModal();
+        });
+
+        // Resume Modal Controls
+        const resumeModal = document.getElementById('resume-modal');
+        function openResumeModal() {
+            resumeModal.classList.remove('hidden');
+            resumeModal.classList.add('flex');
+        }
+        function closeResumeModal() {
+            resumeModal.classList.add('hidden');
+            resumeModal.classList.remove('flex');
+        }
+
+        ['open-resume-btn', 'nav-resume-btn'].forEach(id => {
+            document.getElementById(id).addEventListener('click', openResumeModal);
+        });
+        ['close-resume-btn', 'close-resume-footer-btn'].forEach(id => {
+            document.getElementById(id).addEventListener('click', closeResumeModal);
+        });
+        resumeModal.addEventListener('click', (e) => {
+            if (e.target === resumeModal) closeResumeModal();
+        });
+
+        // Contact Form Feedback
+        const contactForm = document.getElementById('contact-form');
+        const formFeedback = document.getElementById('form-feedback');
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            formFeedback.classList.remove('hidden');
+            contactForm.reset();
+            setTimeout(() => {
+                formFeedback.classList.add('hidden');
+            }, 5000);
+        });
+    </script>
+</body>
+</html>
